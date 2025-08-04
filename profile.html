@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile - ShopDat</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">ShopDat</div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="#" id="logoutBtn" style="display: none;">Logout</a>
+    </nav>
+  </header>
+
+  <section class="auth-form" id="loginSection">
+    <h2>Login</h2>
+    <input type="text" id="loginUsername" placeholder="Username" />
+    <input type="password" id="loginPassword" placeholder="Password" />
+    <button onclick="handleLogin()">Login</button>
+    <p style="text-align:center;">Don't have an account? <a href="#" onclick="showRegister()">Register</a></p>
+  </section>
+
+  <section class="auth-form" id="registerSection" style="display: none;">
+    <h2>Register</h2>
+    <input type="text" id="regUsername" placeholder="Username" />
+    <input type="email" id="regEmail" placeholder="Email" />
+    <input type="password" id="regPassword" placeholder="Password" />
+    <input type="password" id="regConfirm" placeholder="Confirm Password" />
+    <button onclick="handleRegister()">Register</button>
+    <p style="text-align:center;">Already have an account? <a href="#" onclick="showLogin()">Login</a></p>
+  </section>
+
+  <section class="profile-container" id="profileSection" style="display: none;">
+    <h2>Welcome, <span id="userDisplay"></span></h2>
+  </section>
+
+  <script>
+    const loginSection = document.getElementById('loginSection');
+    const registerSection = document.getElementById('registerSection');
+    const profileSection = document.getElementById('profileSection');
+    const logoutBtn = document.getElementById('logoutBtn');
+
+    const loggedIn = localStorage.getItem('loggedInUser');
+    if (loggedIn) {
+      showProfile(loggedIn);
+    }
+
+    function showLogin() {
+      loginSection.style.display = 'block';
+      registerSection.style.display = 'none';
+      profileSection.style.display = 'none';
+      logoutBtn.style.display = 'none';
+    }
+
+    function showRegister() {
+      loginSection.style.display = 'none';
+      registerSection.style.display = 'block';
+      profileSection.style.display = 'none';
+      logoutBtn.style.display = 'none';
+    }
+
+    function showProfile(username) {
+      document.getElementById('userDisplay').innerText = username;
+      loginSection.style.display = 'none';
+      registerSection.style.display = 'none';
+      profileSection.style.display = 'block';
+      logoutBtn.style.display = 'inline-block';
+    }
+
+    function handleRegister() {
+      const user = document.getElementById('regUsername').value;
+      const email = document.getElementById('regEmail').value;
+      const pass = document.getElementById('regPassword').value;
+      const confirm = document.getElementById('regConfirm').value;
+
+      if (!user || !email || !pass || pass !== confirm) {
+        alert('Please check all fields!');
+        return;
+      }
+
+      localStorage.setItem('user', user);
+      localStorage.setItem('pass', pass);
+      alert('Registration successful!');
+      showLogin();
+    }
+
+    function handleLogin() {
+      const user = document.getElementById('loginUsername').value;
+      const pass = document.getElementById('loginPassword').value;
+      const storedUser = localStorage.getItem('user');
+      const storedPass = localStorage.getItem('pass');
+
+      if (user === storedUser && pass === storedPass) {
+        localStorage.setItem('loggedInUser', user);
+        showProfile(user);
+      } else {
+        alert('Wrong credentials!');
+      }
+    }
+
+    logoutBtn.addEventListener('click', () => {
+      localStorage.removeItem('loggedInUser');
+      showLogin();
+    });
+  </script>
+</body>
+</html>
